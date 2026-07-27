@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rafia — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F3EC;
+    --paper-line:#E4DFD1;
+    --ink:#1C2B22;
+    --ink-soft:#4B5A4F;
+    --green:#1F6D45;
+    --green-deep:#12432B;
+    --gold:#B08D3D;
+    --rule:#C9C2AC;
+    --max:760px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 37px,
+      var(--paper-line) 38px
+    );
+    opacity:.5;
+    pointer-events:none;
+    z-index:0;
+  }
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:var(--max);
+    margin:0 auto;
+    padding:72px 28px 120px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--green);
+    margin:0 0 10px;
+  }
+  h1{
+    font-family:'Newsreader', serif;
+    font-weight:500;
+    font-size:clamp(48px, 9vw, 76px);
+    line-height:.95;
+    margin:0 0 6px;
+    color:var(--green-deep);
+    letter-spacing:-.01em;
+  }
+  .role{
+    font-family:'Newsreader', serif;
+    font-style:italic;
+    font-size:19px;
+    color:var(--ink-soft);
+    margin:0 0 40px;
+    padding-bottom:36px;
+    border-bottom:1.5px solid var(--rule);
+  }
+  h2{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  h2::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--rule);
+  }
+  section{
+    margin:0 0 52px;
+  }
+  p{
+    margin:0 0 14px;
+    font-size:16px;
+    color:var(--ink);
+    max-width:64ch;
+  }
+  .lede{
+    font-family:'Newsreader', serif;
+    font-size:20px;
+    color:var(--ink);
+    max-width:58ch;
+  }
+  ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  li{
+    position:relative;
+    padding:0 0 14px 26px;
+    font-size:15.5px;
+    max-width:62ch;
+  }
+  li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--green);
+    font-weight:600;
+  }
+  .lang-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  @media (max-width:520px){ .lang-grid{ grid-template-columns:1fr; } }
+  .lang-card{
+    border:1px solid var(--rule);
+    background:rgba(255,255,255,.35);
+    padding:18px 20px;
+  }
+  .lang-card .name{
+    font-family:'Newsreader', serif;
+    font-size:20px;
+    color:var(--green-deep);
+    margin-bottom:6px;
+  }
+  .lang-card .level{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin-bottom:8px;
+  }
+  .lang-card p{ font-size:14px; margin:0; color:var(--ink-soft); }
+
+  .log{
+    border-left:2px solid var(--rule);
+    margin-left:6px;
+    padding-left:26px;
+  }
+  .entry{
+    position:relative;
+    padding-bottom:26px;
+  }
+  .entry:last-child{ padding-bottom:0; }
+  .entry::before{
+    content:"";
+    position:absolute;
+    left:-31px;
+    top:5px;
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--green);
+  }
+  .entry .when{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:.06em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:4px;
+  }
+  .entry .what{
+    font-family:'Newsreader', serif;
+    font-size:18px;
+    color:var(--green-deep);
+    margin-bottom:2px;
+  }
+  .entry .detail{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    max-width:58ch;
+  }
+
+  .closing{
+    margin-top:60px;
+    padding-top:40px;
+    border-top:1.5px solid var(--rule);
+  }
+  .closing .lede{ margin-bottom:20px; }
+  .signature{
+    font-family:'Newsreader', serif;
+    font-style:italic;
+    font-size:26px;
+    color:var(--green-deep);
+  }
+  footer{
+    margin-top:70px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    letter-spacing:.04em;
+  }
+  a{ color:var(--green); }
+
+  @media (prefers-reduced-motion:no-preference){
+    section{
+      animation:rise .6s ease both;
+    }
+    section:nth-of-type(2){animation-delay:.05s;}
+    section:nth-of-type(3){animation-delay:.1s;}
+    section:nth-of-type(4){animation-delay:.15s;}
+    section:nth-of-type(5){animation-delay:.2s;}
+    section:nth-of-type(6){animation-delay:.25s;}
+    @keyframes rise{
+      from{ opacity:0; transform:translateY(10px); }
+      to{ opacity:1; transform:translateY(0); }
+    }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">Portfolio — Micro English Program</p>
+  <h1>Rafia</h1>
+  <p class="role">Student, Pakistan · building a career in tech, one project and one conversation at a time.</p>
+
+  <section>
+    <h2>About</h2>
+    <p class="lede">I'm a student based in Pakistan, actively building my skills and confidence in English communication while growing a professional profile in technology.</p>
+    <p>I enjoy hands-on, practical learning — whether that's shipping a small coding project, preparing for a certification, or representing a country in a Model United Nations debate. I'm applying to this Micro English Program to strengthen my spoken and written English so I can communicate more confidently in academic, professional, and international settings.</p>
+  </section>
+
+  <section>
+    <h2>Language</h2>
+    <div class="lang-grid">
+      <div class="lang-card">
+        <div class="name">English</div>
+        <div class="level">Reading &amp; Writing — Comfortable</div>
+        <p>Building fluency and confidence in spoken English — the focus of this program.</p>
+      </div>
+      <div class="lang-card">
+        <div class="name">Urdu</div>
+        <div class="level">Native — Fluent</div>
+        <p>Used day-to-day for communication (Roman Urdu in writing).</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>How I Learn</h2>
+    <ul>
+      <li>Active, structured learning — I self-test and check my own understanding as I go.</li>
+      <li>Best through practical, hands-on projects tied to a real-world or personal goal.</li>
+      <li>I prefer clear, action-oriented guidance over long explanations, so I can apply things quickly.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Certifications &amp; Log</h2>
+    <div class="log">
+      <div class="entry">
+        <div class="when">In progress</div>
+        <div class="what">Cisco Certifications &amp; Microsoft AI Skills Fest</div>
+        <div class="detail">Currently working through both programs.</div>
+      </div>
+      <div class="entry">
+        <div class="when">Nov 2025</div>
+        <div class="what">Telstra Cybersecurity Job Simulation</div>
+        <div class="detail">Completed via Forage.</div>
+      </div>
+      <div class="entry">
+        <div class="when">Jul 2025</div>
+        <div class="what">PAHO/WHO Certifiable Webinars — Series I</div>
+        <div class="detail">Digital Health, 5 hours of certified webinars.</div>
+      </div>
+      <div class="entry">
+        <div class="when">Apr 2025</div>
+        <div class="what">HP LIFE — AI for Beginners</div>
+        <div class="detail">Foundational course on applied AI concepts.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects &amp; Experience</h2>
+    <ul>
+      <li><strong>MLH Global Hack Week</strong> — completed an Introduction to GitHub exercise, a GitHub Copilot portfolio build ("Field Notes"), a Topic Frequency Heatmap web app (React, Vite, Tailwind), a CLI adventure game ("Terminal Trials", Node.js), and a Solana wallet challenge on devnet.</li>
+      <li><strong>Shandar Food's</strong> — built a full single-file website for my family's cloud kitchen business, with a Pakistani aesthetic and WhatsApp ordering integration.</li>
+      <li><strong>NSTC-23 exam prep</strong> — past-paper analysis across four years, topic frequency mapping, and a personal formula cheat sheet.</li>
+      <li><strong>Internee.pk</strong> — exploring the Student Ambassador Program while internship-seeking.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Extracurricular</h2>
+    <ul>
+      <li><strong>Model United Nations</strong> — represented Yugoslavia as a delegate in DISEC (Nuclear Non-Proliferation) at IIMUN 2026; authored a position paper and coordinated with fellow delegates.</li>
+    </ul>
+  </section>
+
+  <div class="closing">
+    <p class="lede">My goal is to speak and write with enough clarity and confidence to walk into any interview, presentation, or international program and represent myself well.</p>
+    <p class="signature">— Rafia</p>
+  </div>
+
+  <footer>Portfolio · Micro English Program Application</footer>
+
+</div>
+</body>
+</html>
